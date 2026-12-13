@@ -9,5 +9,7 @@ whenever you add a module to the project.
 .. toctree::
    :maxdepth: 2
 
+   btc
+   freshforge
    check-workflow
    dashboard

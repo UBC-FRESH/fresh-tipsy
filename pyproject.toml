@@ -19,9 +19,13 @@ dependencies = ["typer>=0.12", "jsonschema>=4.20"]
 [project.optional-dependencies]
 parquet = ["pyarrow>=15"]
 api = ["fastapi>=0.115", "uvicorn>=0.30", "jinja2>=3.1"]
+freshforge = ["freshforge==0.1.0a5"]
 
 [project.scripts]
 fresh-tipsy = "fresh_tipsy.cli:main"
+
+[project.entry-points."freshforge.providers"]
+fresh_tipsy = "fresh_tipsy.integrations.freshforge:provider_factory"
 
 [tool.setuptools.packages.find]
 where = ["src"]
@@ -60,6 +64,10 @@ ignore_missing_imports = true
 
 [[tool.mypy.overrides]]
 module = ["pyarrow", "pyarrow.*"]
+ignore_missing_imports = true
+
+[[tool.mypy.overrides]]
+module = ["freshforge", "freshforge.*"]
 ignore_missing_imports = true
 
 [tool.pytest.ini_options]

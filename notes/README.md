@@ -87,6 +87,8 @@ issues, or the changelog alone.
   located FAN$IER files with IDs, sizes, and SHA-256.
 - [`reference/fansier-scope.md`](reference/fansier-scope.md): FAN$IER scope,
   inventory gaps, and economics boundary.
+- [`reference/btc-lane.md`](reference/btc-lane.md): BatchTIPSY species codes,
+  site-index sources, output volume columns, and bundle integration rules.
 
 ## Decisions
 
@@ -98,6 +100,8 @@ issues, or the changelog alone.
   per-value provenance and evidence labels.
 - [`adr/0004-femic-package-boundary.md`](adr/0004-femic-package-boundary.md): FEMIC
   consumes `fresh-tipsy` through an optional dependency.
+- [`adr/0005-btc-input-lane.md`](adr/0005-btc-input-lane.md): the package owns
+  the BatchTIPSY lane rules and refuses units it cannot price.
 
 ## Reports
 
