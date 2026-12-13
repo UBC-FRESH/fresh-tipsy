@@ -93,6 +93,22 @@ def read_au_table(path: str | Path) -> tuple[AuCurveBinding, ...]:
     return tuple(bindings)
 
 
+def feature_curve_map(bindings: Sequence[AuCurveBinding]) -> dict[int, int]:
+    """Return the feature-to-treated-curve mapping for a set of bindings.
+
+    Parameters
+    ----------
+    bindings : sequence of AuCurveBinding
+        Analysis units with a managed BatchTIPSY feature.
+
+    Returns
+    -------
+    dict of int to int
+        Feature identifier to treated-curve identifier.
+    """
+    return {binding.feature_id: binding.treated_curve_id for binding in bindings}
+
+
 def replace_treated_curves(
     *,
     existing: Sequence[CurvePoint],

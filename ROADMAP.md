@@ -206,12 +206,12 @@ Status: active
 Goal: own the rules that make a BatchTIPSY run usable, so no caller re-derives
 them and no unit is silently skipped.
 
-- [ ] P7.1 Resolve species codes against the input template
-- [ ] P7.2 Resolve site indices with a named source
-- [ ] P7.3 Prepare and validate input tables
-- [ ] P7.4 Validate output tables and extract treated curves
-- [ ] P7.5 Integrate treated curves with strict failure
-- [ ] P7.6 Publish the lane as a FreshForge provider and workflow documents
+- [x] P7.1 Resolve species codes against the input template
+- [x] P7.2 Resolve site indices with a named source
+- [x] P7.3 Prepare and validate input tables
+- [x] P7.4 Validate output tables and extract treated curves
+- [x] P7.5 Integrate treated curves with strict failure
+- [x] P7.6 Publish the lane as a FreshForge provider and workflow documents
 
 Acceptance criteria:
 

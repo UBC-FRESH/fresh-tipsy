@@ -49,7 +49,7 @@ nodes:
       output: run_batchtipsy.output
       errors: run_batchtipsy.errors
     parameters:
-      curve_map: work/curve_map.json
+      au_table: bundle/au_table.csv
     outputs:
       curves: curves
     provenance:

@@ -15,6 +15,7 @@ from __future__ import annotations
 from fresh_tipsy.btc.bundle import (
     AuCurveBinding,
     bundle_points_by_curve,
+    feature_curve_map,
     read_au_table,
     read_curve_points,
     replace_treated_curves,
@@ -82,6 +83,7 @@ __all__ = [
     "bundle_points_by_curve",
     "canonical_code",
     "curve_is_usable",
+    "feature_curve_map",
     "interpolate_curve",
     "merchantable_volume",
     "prepare_btc_input",

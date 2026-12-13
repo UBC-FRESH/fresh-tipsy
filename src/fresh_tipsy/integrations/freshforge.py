@@ -30,6 +30,7 @@ from fresh_tipsy.btc import (
     AnalysisUnitContext,
     BtcError,
     CurvePoint,
+    feature_curve_map,
     prepare_btc_input,
     read_au_table,
     read_btc_input,
@@ -109,7 +110,7 @@ _NODE_CONTRACTS: tuple[_NodeContract, ...] = (
         description="Refuse error rows and features without a curve, then extract treated curves.",
         inputs=("output", "errors"),
         outputs=("curves",),
-        parameters=("curve_map",),
+        parameters=("au_table",),
         artifacts=(),
     ),
     _NodeContract(
@@ -434,7 +435,7 @@ class FreshTipsyFreshForgeProvider:
         """Validate a BatchTIPSY output and extract its treated curves."""
         output = _resolve_path(_input(node, "output", context), context)
         errors = _resolve_path(_input(node, "errors", context), context)
-        curve_map_path = _resolve_path(_parameter(node, "curve_map"), context)
+        au_table = _resolve_path(_parameter(node, "au_table"), context)
         ages_value = _as_mapping(node.parameters).get("ages")
         ages = (
             tuple(int(age) for age in ages_value) if isinstance(ages_value, list) else _DEFAULT_AGES
@@ -442,9 +443,11 @@ class FreshTipsyFreshForgeProvider:
         rows = read_btc_output(output)
         error_rows = read_btc_output(errors) if errors.is_file() else []
         validate_btc_output(rows, error_rows=error_rows, ages=ages)
-        mapping_payload = json.loads(curve_map_path.read_text(encoding="utf-8"))
-        curve_of_feature = {int(key): int(value) for key, value in mapping_payload.items()}
-        points = treated_curve_points(rows, curve_of_feature=curve_of_feature, ages=ages)
+        points = treated_curve_points(
+            rows,
+            curve_of_feature=feature_curve_map(read_au_table(au_table)),
+            ages=ages,
+        )
         return ProviderRunResult(
             status=RunStatus.SUCCESS,
             outputs={"curves": [point.as_dict() for point in points]},

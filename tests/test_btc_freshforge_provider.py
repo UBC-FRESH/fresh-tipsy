@@ -203,14 +203,14 @@ def _output_files(tmp_path: Path, *, errors: str = "feature_id,Details\n") -> tu
 def test_validate_output_extracts_coniferous_and_deciduous_volume(tmp_path: Path) -> None:
     """A deciduous row's volume is read from MVdec, not lost."""
     output, errors = _output_files(tmp_path)
-    curve_map = tmp_path / "curve_map.json"
-    curve_map.write_text(json.dumps({"21003": 1221003}), encoding="utf-8")
+    au_table = tmp_path / "au_table.csv"
+    au_table.write_text(_AU_TABLE, encoding="utf-8")
     provider = FreshTipsyFreshForgeProvider()
     context = RunContext(workflow_id="lane", workdir=tmp_path)
     node = _node(
         "validate_output",
         inputs={"output": str(output), "errors": str(errors)},
-        parameters={"curve_map": str(curve_map), "ages": [0, 50, 100]},
+        parameters={"au_table": str(au_table), "ages": [0, 50, 100]},
         outputs={"curves": "curves"},
     )
     result = provider.run_node(node, _node_type(provider, "validate_output"), context=context)
@@ -225,14 +225,14 @@ def test_validate_output_refuses_error_rows(tmp_path: Path) -> None:
     output, errors = _output_files(
         tmp_path, errors="feature_id,Details\n21003,No Provincial Site Productivity\n"
     )
-    curve_map = tmp_path / "curve_map.json"
-    curve_map.write_text(json.dumps({"21003": 1221003}), encoding="utf-8")
+    au_table = tmp_path / "au_table.csv"
+    au_table.write_text(_AU_TABLE, encoding="utf-8")
     provider = FreshTipsyFreshForgeProvider()
     context = RunContext(workflow_id="lane", workdir=tmp_path)
     node = _node(
         "validate_output",
         inputs={"output": str(output), "errors": str(errors)},
-        parameters={"curve_map": str(curve_map)},
+        parameters={"au_table": str(au_table)},
         outputs={"curves": "curves"},
     )
     result = provider.run_node(node, _node_type(provider, "validate_output"), context=context)

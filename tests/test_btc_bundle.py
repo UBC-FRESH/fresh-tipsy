@@ -11,6 +11,7 @@ from fresh_tipsy.btc import (
     BundleIntegrationError,
     CurvePoint,
     bundle_points_by_curve,
+    feature_curve_map,
     read_au_table,
     read_curve_points,
     replace_treated_curves,
@@ -37,6 +38,15 @@ def test_read_au_table_binds_only_units_with_a_managed_feature(tmp_path: Path) -
     bindings = read_au_table(path)
     assert bindings == (AuCurveBinding(au_id=1201003, feature_id=21003, treated_curve_id=1221003),)
     assert bindings[0].as_dict()["feature_id"] == 21003
+
+
+def test_feature_curve_map_maps_features_to_treated_curves() -> None:
+    """The mapping a validation node needs comes straight from the bindings."""
+    bindings = (
+        AuCurveBinding(au_id=1, feature_id=21003, treated_curve_id=1221003),
+        AuCurveBinding(au_id=2, feature_id=21005, treated_curve_id=1221005),
+    )
+    assert feature_curve_map(bindings) == {21003: 1221003, 21005: 1221005}
 
 
 def test_read_au_table_requires_its_columns(tmp_path: Path) -> None:
