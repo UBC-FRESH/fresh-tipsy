@@ -19,7 +19,7 @@ after its parent issue exists and the maintainer approves it.
 | P4 Product recovery and economics | #25 | `feature/p4-product-economics` | complete |
 | P5 CLI, API, web, and agent | #32 | `feature/p5-interfaces` | complete |
 | P6 Validation, packaging, and femic integration | #39 | `feature/p6-release-integration` | complete |
-| P7 BatchTIPSY input and output lane | #46 | `feature/p7-btc-lane` | pr-open |
+| P7 BatchTIPSY input and output lane | #46 | `feature/p7-btc-lane` | complete |
 
 ## Lifecycle Map
 
@@ -201,7 +201,7 @@ Acceptance criteria:
 
 Parent issue: #46
 Branch: `feature/p7-btc-lane`
-Status: pr-open
+Status: complete
 
 Goal: own the rules that make a BatchTIPSY run usable, so no caller re-derives
 them and no unit is silently skipped.
