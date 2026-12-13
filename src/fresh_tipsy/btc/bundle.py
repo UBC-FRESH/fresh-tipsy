@@ -197,7 +197,9 @@ def write_curve_points(path: str | Path, points: Sequence[CurvePoint]) -> None:
         writer = csv.writer(handle)
         writer.writerow(["curve_id", "x", "y"])
         for point in points:
-            writer.writerow([point.curve_id, f"{point.x:g}", f"{point.y:g}"])
+            # repr keeps full float precision; a rounded value would silently
+            # change a curve the caller just validated.
+            writer.writerow([point.curve_id, repr(float(point.x)), repr(float(point.y))])
 
 
 def bundle_points_by_curve(points: Sequence[CurvePoint]) -> Mapping[int, tuple[CurvePoint, ...]]:

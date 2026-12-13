@@ -93,6 +93,14 @@ def test_curve_points_round_trip(tmp_path: Path) -> None:
     ]
 
 
+def test_curve_points_round_trip_keeps_precision(tmp_path: Path) -> None:
+    """A long-precision value survives the writer unchanged."""
+    path = tmp_path / "curve_points_table.csv"
+    write_curve_points(path, [CurvePoint(1, 0.0, 1234.567890123), CurvePoint(1, 10.0, 0.1)])
+    points = read_curve_points(path)
+    assert points[0].y == 1234.567890123
+
+
 def test_read_curve_points_requires_its_columns(tmp_path: Path) -> None:
     """A table without curve columns is an error."""
     path = tmp_path / "curve_points_table.csv"
