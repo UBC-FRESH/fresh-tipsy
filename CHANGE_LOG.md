@@ -78,3 +78,6 @@ Newest entries last. Each milestone gets a dated entry that matches the roadmap 
 - Queued the Phase 7 close-out in pull request #47 with `notes/reports/phase-7-closeout.md`; P7 status is `pr-open`.
 - Closed Phase 7: squash-merged pull request #47 as `44db886`, deleted `feature/p7-btc-lane`, and closed parent issue #46. The BatchTIPSY lane is a package API and a FreshForge workflow; callers consume it instead of re-deriving the rules.
 - Launched Phase 8 as parent issue #48 on `feature/p8-docs-and-femic` with child issues #50-#53, and opened Phase 9 as planned under parent issue #49. Replaced the stale seed "Detailed Next Steps Notes" with the current reading order and phase status.
+- Completed P8.2: the docs workflow installs the package with its `freshforge` extra so autodoc can import every API page. The repository is public and Pages is enabled with `build_type: workflow`; the `github-pages` environment deploys from `main`.
+- Completed P8.3: FEMIC adopted the optional dependency and the thin adapter `femic.fresh_tipsy` on branch `feature/fresh-tipsy-adapter`, with skip-safe tests and a contract page.
+- Completed P8.4: `notes/reference/known-gaps.md` and `notes/reference/femic-integration.md` now carry the adoption evidence instead of a pending note.

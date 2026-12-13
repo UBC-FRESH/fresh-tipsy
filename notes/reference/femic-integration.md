@@ -91,3 +91,19 @@ and must not be overwritten.
 - FAN$IER remains unparsed and unvalidated.
 - The adapter does not claim full FEMIC parity or a measured grade.
 - The adapter is optional; a missing package is a clean skip, not an error.
+
+## Adoption (Phase 8)
+
+FEMIC adopted the optional dependency and a thin adapter on branch
+`feature/fresh-tipsy-adapter`:
+
+- `pyproject.toml` gained the `fresh-tipsy` extra (`fresh-tipsy>=0.1`).
+- `src/femic/fresh_tipsy.py` exposes `available`, `query_growth`,
+  `recover_products`, `run_economics`, and `asset_provenance`. It passes the
+  adapter payload through unchanged and returns a structured `unavailable`
+  payload with `error.code == "fresh_tipsy_unavailable"` when the extra is
+  absent, so no FEMIC stage changes without it.
+- `tests/test_fresh_tipsy_adapter.py` covers the unavailable contract and the
+  provenance fields of a real call.
+- `docs/reference/contracts/fresh-tipsy-adapter.rst` records the contract.
+

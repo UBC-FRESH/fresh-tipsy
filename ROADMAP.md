@@ -232,10 +232,10 @@ Goal: close the two gaps that block what the project already promises -
 documentation published from the repository, and the FEMIC dependency adoption
 the adapter has been waiting on.
 
-- [ ] P8.1 Rewrite the roadmap's next-steps notes and open the phase
-- [ ] P8.2 Make the docs publishable and record the settings change that is needed
-- [ ] P8.3 Adopt the fresh-tipsy dependency in FEMIC
-- [ ] P8.4 Record the adoption in the fresh-tipsy notes and close the gap
+- [x] P8.1 Rewrite the roadmap's next-steps notes and open the phase
+- [x] P8.2 Make the docs publishable and record the settings change that is needed
+- [x] P8.3 Adopt the fresh-tipsy dependency in FEMIC
+- [x] P8.4 Record the adoption in the fresh-tipsy notes and close the gap
 
 Acceptance criteria:
 
