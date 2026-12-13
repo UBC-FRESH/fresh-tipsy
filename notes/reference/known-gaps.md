@@ -44,19 +44,22 @@ Scope: gaps that must remain visible in release notes, API responses, and citati
 
 ## Interfaces
 
-- **FEMIC repository change**: the fresh-tipsy adapter is complete, but the
-  FEMIC dependency, adapter call, and backlink are not applied. The FEMIC
-  worktree has unrelated changes and external repository changes need separate
-  approval.
+- **FEMIC repository change**: closed in Phase 8. FEMIC adopted the optional
+  `fresh-tipsy` dependency, the thin adapter `femic.fresh_tipsy`, skip-safe
+  tests, and the contract page `docs/reference/contracts/fresh-tipsy-adapter.rst`
+  on branch `feature/fresh-tipsy-adapter`. FEMIC keeps its existing path with a
+  structured `unavailable` payload when the extra is absent.
 - **Web economics form**: one price line and one cost line; use CLI/API JSON for
   multi-line scenarios.
 - **Assistant**: deterministic tools and prompt guidance only; no live model
   adapter, conversation persistence, or prompt-evaluation suite.
 - **Release assets**: wheel, sdist, and HTML docs are published in the `v0.1.0`
   release; raw and normalized TIPSY assets remain withheld.
-- **Docs hosting**: GitHub Pages is unavailable on the current private-repository
-  plan. The docs workflow builds successfully and skips deployment; HTML is
-  attached to the release.
+- **Docs hosting**: closed in Phase 8. The repository is public and Pages is
+  enabled with `build_type: workflow`; the docs workflow installs the package
+  with its `freshforge` extra so autodoc can import every API page, and the
+  `github-pages` environment deploys from `main`. HTML is still attached to the
+  release as a fallback.
 
 ## Data and metrics
 

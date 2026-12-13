@@ -20,6 +20,8 @@ after its parent issue exists and the maintainer approves it.
 | P5 CLI, API, web, and agent | #32 | `feature/p5-interfaces` | complete |
 | P6 Validation, packaging, and femic integration | #39 | `feature/p6-release-integration` | complete |
 | P7 BatchTIPSY input and output lane | #46 | `feature/p7-btc-lane` | complete |
+| P8 Docs hosting and FEMIC adoption | #48 | `feature/p8-docs-and-femic` | active |
+| P9 FAN$IER tables and economics validation | #49 | `feature/p9-fansier-tables` | planned |
 
 ## Lifecycle Map
 
@@ -220,7 +222,59 @@ Acceptance criteria:
 - Every published value carries its source.
 - The lane is callable as a documented API and as a workflow.
 
+## Phase 8: Docs hosting and FEMIC adoption
+
+Parent issue: #48
+Branch: `feature/p8-docs-and-femic`
+Status: active
+
+Goal: close the two gaps that block what the project already promises -
+documentation published from the repository, and the FEMIC dependency adoption
+the adapter has been waiting on.
+
+- [x] P8.1 Rewrite the roadmap's next-steps notes and open the phase
+- [x] P8.2 Make the docs publishable and record the settings change that is needed
+- [x] P8.3 Adopt the fresh-tipsy dependency in FEMIC
+- [x] P8.4 Record the adoption in the fresh-tipsy notes and close the gap
+
+Acceptance criteria:
+
+- The docs workflow builds every API page and deploys when the repository plan
+  allows Pages; the exact settings change is recorded in the notes.
+- FEMIC can import the adapter and call a documented query with provenance, and
+  keeps its existing path when the extra is absent.
+- The known-gaps entries for docs hosting and the FEMIC repository change carry
+  evidence instead of a pending note.
+
+## Phase 9: FAN$IER tables and economics validation
+
+Parent issue: #49
+Branch: `feature/p9-fansier-tables`
+Status: planned
+
+Goal: parse the FAN$IER default tables and validate the economics engine against
+FAN$IER output, so economics stops being hand-checked.
+
+- [ ] P9.1 Parse the FAN$IER default price, cost, product-suite, and NPV tables
+- [ ] P9.2 Validate the economics engine against FAN$IER output
+- [ ] P9.3 Document the defaults with their provenance and citation
+
+Acceptance criteria:
+
+- Default tables are parsed with source provenance and checksums.
+- The economics engine reproduces FAN$IER output within a stated tolerance.
+- No default is embedded without a citation; unavailable values stay unavailable.
+
 ## Detailed Next Steps Notes
+
+1. Read `notes/plan/0001-program-plan.md` before opening any code task.
+2. Read `notes/reference/tipsy-inventory.md` before touching table formats.
+3. Phase 8 is active on `feature/p8-docs-and-femic`; its tasks are the child
+   issues of #48.
+4. Phase 9 is planned; activate it by creating `feature/p9-fansier-tables` and
+   setting its status here and in the tracker map.
+5. `notes/reference/known-gaps.md` is the source of the remaining gap list;
+   close an entry only with evidence.
 
 1. Create the GitHub repository and the Phase 0 parent issue. This needs
    maintainer approval.
