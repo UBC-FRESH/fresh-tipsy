@@ -74,3 +74,5 @@ Newest entries last. Each milestone gets a dated entry that matches the roadmap 
 - Recorded the lane rules in `notes/reference/btc-lane.md` and the decision in `notes/adr/0005-btc-input-lane.md`; added the API pages `docs/api/btc.rst` and `docs/api/freshforge.rst` and listed them in `docs/llms.txt`.
 - Launched Phase 7 as parent issue #46 on `feature/p7-btc-lane` and activated it in `ROADMAP.md`. Dashboard: GREEN on lint, format, types, tests, validator, and docs.
 - Completed P7.1–P7.6: the lane API, the curve interpolation and precision rules, the FreshForge provider, and the workflow document with end-to-end coverage of its failure modes. The validation node now derives its feature-to-curve mapping from the analysis-unit table instead of a caller-supplied file. Dashboard: GREEN on lint, format, types, tests, validator, and docs.
+- Added `freshforge==0.1.0a5` to the dev requirements after the first CI run failed on the missing provider dependency; the re-run passed.
+- Queued the Phase 7 close-out in pull request #47 with `notes/reports/phase-7-closeout.md`; P7 status is `pr-open`.
