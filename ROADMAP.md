@@ -20,7 +20,7 @@ after its parent issue exists and the maintainer approves it.
 | P5 CLI, API, web, and agent | #32 | `feature/p5-interfaces` | complete |
 | P6 Validation, packaging, and femic integration | #39 | `feature/p6-release-integration` | complete |
 | P7 BatchTIPSY input and output lane | #46 | `feature/p7-btc-lane` | complete |
-| P8 Docs hosting and FEMIC adoption | #48 | `feature/p8-docs-and-femic` | active |
+| P8 Docs hosting and FEMIC adoption | #48 | `feature/p8-docs-and-femic` | complete |
 | P9 FAN$IER tables and economics validation | #49 | `feature/p9-fansier-tables` | planned |
 
 ## Lifecycle Map
@@ -226,7 +226,7 @@ Acceptance criteria:
 
 Parent issue: #48
 Branch: `feature/p8-docs-and-femic`
-Status: active
+Status: complete
 
 Goal: close the two gaps that block what the project already promises -
 documentation published from the repository, and the FEMIC dependency adoption

@@ -81,3 +81,4 @@ Newest entries last. Each milestone gets a dated entry that matches the roadmap 
 - Completed P8.2: the docs workflow installs the package with its `freshforge` extra so autodoc can import every API page. The repository is public and Pages is enabled with `build_type: workflow`; the `github-pages` environment deploys from `main`.
 - Completed P8.3: FEMIC adopted the optional dependency and the thin adapter `femic.fresh_tipsy` on branch `feature/fresh-tipsy-adapter`, with skip-safe tests and a contract page.
 - Completed P8.4: `notes/reference/known-gaps.md` and `notes/reference/femic-integration.md` now carry the adoption evidence instead of a pending note.
+- Closed Phase 8: squash-merged pull request #54 as `2b9b10d`, deleted `feature/p8-docs-and-femic`, and closed parent issue #48 with its child issues #50-#53. The docs site publishes `/api/btc.html` and `/api/freshforge.html` from `main`.
