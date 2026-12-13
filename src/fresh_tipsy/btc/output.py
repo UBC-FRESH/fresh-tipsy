@@ -13,6 +13,7 @@ import csv
 import math
 from collections.abc import Mapping, Sequence
 from dataclasses import dataclass
+from itertools import pairwise
 from pathlib import Path
 
 from fresh_tipsy.btc.errors import BtcOutputError
@@ -179,6 +180,49 @@ def treated_curve_points(
         for age, volume in zip(ages, merchantable_volume(row, ages), strict=True):
             points.append(CurvePoint(curve_id=curve_id, x=float(age), y=volume))
     return tuple(points)
+
+
+def interpolate_curve(points: Sequence[CurvePoint], ages: Sequence[float]) -> tuple[float, ...]:
+    """Return a curve's values on an age grid.
+
+    The interpolation matches the curve-table contract: values are linear
+    between breakpoints and clamp outside the curve's own age range.
+
+    Parameters
+    ----------
+    points : sequence of CurvePoint
+        Points of one curve.
+    ages : sequence of float
+        Ages to read.
+
+    Returns
+    -------
+    tuple of float
+        One value per requested age.
+
+    Raises
+    ------
+    BtcOutputError
+        If the curve has no points.
+    """
+    ordered = sorted(points, key=lambda point: point.x)
+    if not ordered:
+        raise BtcOutputError("cannot interpolate a curve with no points")
+    values: list[float] = []
+    for age in ages:
+        if age <= ordered[0].x:
+            values.append(ordered[0].y)
+            continue
+        if age >= ordered[-1].x:
+            values.append(ordered[-1].y)
+            continue
+        for left, right in pairwise(ordered):
+            if left.x <= age <= right.x:
+                span = right.x - left.x
+                weight = 0.0 if span == 0 else (age - left.x) / span
+                values.append(left.y + weight * (right.y - left.y))
+                break
+    return tuple(values)
 
 
 def curve_is_usable(points: Sequence[CurvePoint]) -> bool:

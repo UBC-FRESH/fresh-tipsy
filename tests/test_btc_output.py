@@ -11,6 +11,7 @@ from fresh_tipsy.btc import (
     BtcOutputError,
     CurvePoint,
     curve_is_usable,
+    interpolate_curve,
     merchantable_volume,
     read_btc_output,
     treated_curve_points,
@@ -103,6 +104,18 @@ def test_curve_is_usable_rejects_degenerate_and_zero_curves() -> None:
         )
         is True
     )
+
+
+def test_interpolate_curve_clamps_and_interpolates() -> None:
+    """The curve contract is linear between points and clamped outside them."""
+    points = [CurvePoint(1, 0.0, 0.0), CurvePoint(1, 10.0, 20.0)]
+    assert interpolate_curve(points, [-5.0, 0.0, 5.0, 10.0, 20.0]) == (0.0, 0.0, 10.0, 20.0, 20.0)
+
+
+def test_interpolate_curve_rejects_an_empty_curve() -> None:
+    """A curve with no points cannot be interpolated."""
+    with pytest.raises(BtcOutputError):
+        interpolate_curve([], [0.0])
 
 
 def test_read_btc_output_reads_rows(tmp_path: Path) -> None:

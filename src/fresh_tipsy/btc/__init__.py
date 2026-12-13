@@ -40,6 +40,7 @@ from fresh_tipsy.btc.input import (
 from fresh_tipsy.btc.output import (
     CurvePoint,
     curve_is_usable,
+    interpolate_curve,
     merchantable_volume,
     read_btc_output,
     treated_curve_points,
@@ -81,6 +82,7 @@ __all__ = [
     "bundle_points_by_curve",
     "canonical_code",
     "curve_is_usable",
+    "interpolate_curve",
     "merchantable_volume",
     "prepare_btc_input",
     "read_au_table",
