@@ -6,6 +6,8 @@
 
 - [Home](index.html): the documentation home for the project.
 - [API reference](api/index.html): every public function, with its parameters, types, and return values.
+- [BatchTIPSY lane](api/btc.html): species codes, site indices, input and output tables, and bundle integration.
+- [BatchTIPSY FreshForge provider](api/freshforge.html): the lane as workflow nodes, with the shipped workflow document.
 - [Program plan](https://github.com/UBC-FRESH/fresh-tipsy/blob/main/notes/plan/0001-program-plan.md): mission, scope, phases, and evidence levels.
 - [Data provenance](https://github.com/UBC-FRESH/fresh-tipsy/blob/main/notes/plan/0002-data-provenance.md): source classes, manifest schema, and publication boundary.
 - [Architecture](https://github.com/UBC-FRESH/fresh-tipsy/blob/main/notes/plan/0003-architecture.md): package, CLI, API, web, assistant, and FEMIC boundary.

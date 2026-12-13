@@ -1,0 +1,73 @@
+workflow:
+  id: fresh_tipsy_btc_lane
+  name: BatchTIPSY lane
+  description: >-
+    Prepare a BatchTIPSY input, run the model, validate its output, and
+    integrate the treated curves into a model-input bundle. Every node fails
+    rather than skipping a unit it cannot price.
+nodes:
+  - id: prepare_input
+    provider: fresh_tipsy.btc.prepare_input
+    name: Prepare BatchTIPSY input
+    inputs:
+      raw_input: data/03_input.csv
+    parameters:
+      species_table: install/vriSpecies.txt
+      prepared_input: work/03_input_btc.csv
+      report: work/03_input_btc.json
+    outputs:
+      prepared_input: prepared_input
+      report: report
+    artifacts:
+      prepared_input: work/03_input_btc.csv
+      report: work/03_input_btc.json
+    provenance:
+      rule: fresh_tipsy.btc.species.resolve_species
+  - id: run_batchtipsy
+    provider: fresh_tipsy.btc.run_batchtipsy
+    name: Run BatchTIPSY
+    needs:
+      - prepare_input
+    inputs:
+      prepared_input: prepare_input.prepared_input
+    parameters:
+      executable: install/tipsybtc-wine.sh
+      output: work/04_output.csv
+      errors: work/04_error.csv
+    outputs:
+      output: output
+      errors: errors
+    artifacts:
+      output: work/04_output.csv
+      errors: work/04_error.csv
+  - id: validate_output
+    provider: fresh_tipsy.btc.validate_output
+    name: Validate BatchTIPSY output
+    needs:
+      - run_batchtipsy
+    inputs:
+      output: run_batchtipsy.output
+      errors: run_batchtipsy.errors
+    parameters:
+      curve_map: work/curve_map.json
+    outputs:
+      curves: curves
+    provenance:
+      rule: fresh_tipsy.btc.output.validate_btc_output
+  - id: integrate_bundle
+    provider: fresh_tipsy.btc.integrate_bundle
+    name: Integrate treated curves
+    needs:
+      - validate_output
+    inputs:
+      curves: validate_output.curves
+      au_table: bundle/au_table.csv
+      bundle_points: bundle/curve_points_table.csv
+    parameters:
+      bundle: work/curve_points_table.csv
+    outputs:
+      bundle: bundle
+    artifacts:
+      bundle: work/curve_points_table.csv
+    provenance:
+      rule: fresh_tipsy.btc.bundle.replace_treated_curves

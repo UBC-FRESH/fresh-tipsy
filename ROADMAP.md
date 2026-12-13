@@ -19,6 +19,7 @@ after its parent issue exists and the maintainer approves it.
 | P4 Product recovery and economics | #25 | `feature/p4-product-economics` | complete |
 | P5 CLI, API, web, and agent | #32 | `feature/p5-interfaces` | complete |
 | P6 Validation, packaging, and femic integration | #39 | `feature/p6-release-integration` | complete |
+| P7 BatchTIPSY input and output lane | #46 | `feature/p7-btc-lane` | active |
 
 ## Lifecycle Map
 
@@ -195,6 +196,29 @@ Acceptance criteria:
 - FEMIC can import `fresh_tipsy` and call a documented growth/product query.
 - Golden checks and mass balances pass; known gaps are explicit.
 - Release notes cite TIPSY, FAN$IER, and all source tables.
+
+## Phase 7: BatchTIPSY input and output lane
+
+Parent issue: #46
+Branch: `feature/p7-btc-lane`
+Status: active
+
+Goal: own the rules that make a BatchTIPSY run usable, so no caller re-derives
+them and no unit is silently skipped.
+
+- [ ] P7.1 Resolve species codes against the input template
+- [ ] P7.2 Resolve site indices with a named source
+- [ ] P7.3 Prepare and validate input tables
+- [ ] P7.4 Validate output tables and extract treated curves
+- [ ] P7.5 Integrate treated curves with strict failure
+- [ ] P7.6 Publish the lane as a FreshForge provider and workflow documents
+
+Acceptance criteria:
+
+- A unit that cannot be priced raises instead of being skipped.
+- Merchantable volume is coniferous plus deciduous.
+- Every published value carries its source.
+- The lane is callable as a documented API and as a workflow.
 
 ## Detailed Next Steps Notes
 
