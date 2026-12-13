@@ -77,3 +77,4 @@ Newest entries last. Each milestone gets a dated entry that matches the roadmap 
 - Added `freshforge==0.1.0a5` to the dev requirements after the first CI run failed on the missing provider dependency; the re-run passed.
 - Queued the Phase 7 close-out in pull request #47 with `notes/reports/phase-7-closeout.md`; P7 status is `pr-open`.
 - Closed Phase 7: squash-merged pull request #47 as `44db886`, deleted `feature/p7-btc-lane`, and closed parent issue #46. The BatchTIPSY lane is a package API and a FreshForge workflow; callers consume it instead of re-deriving the rules.
+- Launched Phase 8 as parent issue #48 on `feature/p8-docs-and-femic` with child issues #50-#53, and opened Phase 9 as planned under parent issue #49. Replaced the stale seed "Detailed Next Steps Notes" with the current reading order and phase status.
