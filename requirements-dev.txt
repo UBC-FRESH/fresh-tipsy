@@ -14,3 +14,4 @@ pre-commit>=3.7
 fastapi>=0.115
 httpx>=0.27
 jinja2>=3.1
+freshforge==0.1.0a5
