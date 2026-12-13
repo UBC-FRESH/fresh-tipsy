@@ -1,7 +1,7 @@
 # FEMIC integration (P6.4)
 
 Date: 2026-11-09
-Status: fresh-tipsy adapter and contract complete; FEMIC repository change pending separate approval
+Status: fresh-tipsy adapter and contract complete; FEMIC adoption merged to FEMIC `main` as `58dd34b` (pull request UBC-FRESH/femic#614)
 Scope: optional dependency, thin adapter, provenance pass-through, and skip-safe test
 Related: [`../../src/fresh_tipsy/integrations/femic.py`](../../src/fresh_tipsy/integrations/femic.py), [`../adr/0004-femic-package-boundary.md`](../adr/0004-femic-package-boundary.md), [`api.md`](api.md), [`release-assets.md`](release-assets.md)
 
@@ -94,10 +94,10 @@ and must not be overwritten.
 
 ## Adoption (Phase 8)
 
-FEMIC adopted the optional dependency and a thin adapter on branch
-`feature/fresh-tipsy-adapter`:
+FEMIC adopted the optional dependency and a thin adapter, merged to FEMIC `main`
+as `58dd34b`:
 
-- `pyproject.toml` gained the `fresh-tipsy` extra (`fresh-tipsy>=0.1`).
+- `pyproject.toml` carries the `fresh-tipsy` extra (`fresh-tipsy>=0.1.0`).
 - `src/femic/fresh_tipsy.py` exposes `available`, `query_growth`,
   `recover_products`, `run_economics`, and `asset_provenance`. It passes the
   adapter payload through unchanged and returns a structured `unavailable`
@@ -105,5 +105,23 @@ FEMIC adopted the optional dependency and a thin adapter on branch
   absent, so no FEMIC stage changes without it.
 - `tests/test_fresh_tipsy_adapter.py` covers the unavailable contract and the
   provenance fields of a real call.
-- `docs/reference/contracts/fresh-tipsy-adapter.rst` records the contract.
+- `docs/reference/contracts/fresh-tipsy-adapter.rst` records the contract, with
+  its contracts-index entry, the `llms.txt` link, and an import-safe section in
+  `docs/guides/fresh-tipsy-integration.rst`.
+
+### Merge record
+
+- Parent issue: UBC-FRESH/femic#613 (phase 144, `feature/p144-fresh-tipsy-adapter`).
+- Pull request: UBC-FRESH/femic#614, merged 2026-12-13 as `58dd34b`.
+- Checks at the merge head: docs-pages `build`, `package-release-checks`,
+  `ground-classifier-guard`, and `guard` all passed.
+- The phase was rebuilt on current FEMIC `main` (`096996a`, which already carried
+  the optional extra and the guide from pull request #611). The first local
+  `feature/fresh-tipsy-adapter` branch had been cut from a stale local main and
+  carried unrelated unpublished commits, so it was not used as the pull-request
+  source and was never merged.
+- The contract held both ways at the merge: with the extra installed the adapter
+  returns the payload with `fresh_tipsy_version` and `data_manifest_sha256`; with
+  `fresh_tipsy` blocked at import, all four calls return `status ==
+  "unavailable"` with `error.code == "fresh_tipsy_unavailable"`.
 

@@ -82,3 +82,9 @@ Newest entries last. Each milestone gets a dated entry that matches the roadmap 
 - Completed P8.3: FEMIC adopted the optional dependency and the thin adapter `femic.fresh_tipsy` on branch `feature/fresh-tipsy-adapter`, with skip-safe tests and a contract page.
 - Completed P8.4: `notes/reference/known-gaps.md` and `notes/reference/femic-integration.md` now carry the adoption evidence instead of a pending note.
 - Closed Phase 8: squash-merged pull request #54 as `2b9b10d`, deleted `feature/p8-docs-and-femic`, and closed parent issue #48 with its child issues #50-#53. The docs site publishes `/api/btc.html` and `/api/freshforge.html` from `main`.
+
+## 2026-12-13
+
+- FEMIC merged the optional `fresh-tipsy` adoption to its `main` as `58dd34b` (pull request UBC-FRESH/femic#614, parent issue #613, phase 144). FEMIC `main` now carries the `fresh-tipsy` extra, the import-safe adapter `femic.fresh_tipsy`, its skip-safe tests, and the contract page; the first local `feature/fresh-tipsy-adapter` branch was cut from a stale local main, so the phase was rebuilt on current `main` (`096996a`) and the stale branch was never merged.
+- `notes/reference/femic-integration.md` and `notes/reference/known-gaps.md` record the merge commit, the pull request, the checks at the merge head, and the two-way contract result.
+

@@ -44,11 +44,12 @@ Scope: gaps that must remain visible in release notes, API responses, and citati
 
 ## Interfaces
 
-- **FEMIC repository change**: closed in Phase 8. FEMIC adopted the optional
-  `fresh-tipsy` dependency, the thin adapter `femic.fresh_tipsy`, skip-safe
-  tests, and the contract page `docs/reference/contracts/fresh-tipsy-adapter.rst`
-  on branch `feature/fresh-tipsy-adapter`. FEMIC keeps its existing path with a
-  structured `unavailable` payload when the extra is absent.
+- **FEMIC repository change**: closed. FEMIC adopted the optional `fresh-tipsy`
+  dependency, the thin adapter `femic.fresh_tipsy`, skip-safe tests, and the
+  contract page `docs/reference/contracts/fresh-tipsy-adapter.rst`. FEMIC keeps
+  its existing path with a structured `unavailable` payload when the extra is
+  absent. Merged to FEMIC `main` as `58dd34b` (pull request UBC-FRESH/femic#614,
+  issue #613) on 2026-12-13.
 - **Web economics form**: one price line and one cost line; use CLI/API JSON for
   multi-line scenarios.
 - **Assistant**: deterministic tools and prompt guidance only; no live model
